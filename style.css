@@ -1,0 +1,183 @@
+:root {
+    --gold: #c5a059;
+    --dark-bg: #0a0a0a;
+    --glass: rgba(255, 255, 255, 0.05);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+.text-gold { color: var(--gold); }
+.bg-gold { background-color: var(--gold); }
+.tracking-widest { letter-spacing: 0.2rem; }
+
+/* Navbar */
+.blur-nav {
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 0;
+}
+
+/* Hero Section - Updated for Kashf Lounge Hub */
+#hero {
+    height: 100vh;
+    /* This image balances the professional side of Haq and the wellness side of Lunara */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://arcediorv3-assets.s3.amazonaws.com/270386/Luxury-Minimalism-in-Interiors.jpg') center/cover;
+    position: relative;
+    background-attachment: fixed; /* Parallax effect for extra premium feel */
+}
+
+/* Countdown */
+.count-item {
+    margin: 0 15px;
+    text-align: center;
+}
+.count-item span {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+/* Custom Input */
+.form-control-custom {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    border-radius: 0;
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 10px;
+    width: 100%;
+    transition: var(--transition);
+}
+.form-control-custom:focus {
+    outline: none;
+    border-bottom-color: var(--gold);
+}
+
+/* Slide to Register interaction */
+.slider-container {
+    width: 100%;
+    height: 60px;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.slider-handle {
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: absolute;
+    left: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    z-index: 2;
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+}
+
+.slider-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    user-select: none;
+}
+
+/* VIP Pass Animation */
+.vip-pass {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    display: inline-block;
+    animation: slideUp 0.8s ease forwards;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.loader {
+    width: 50px; height: 50px;
+    border: 3px solid var(--glass);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Logo Hub Styling */
+.logo-hub {
+    transition: var(--transition);
+    padding: 10px 0;
+}
+
+.main-logo {
+    height: 60px; /* Adjust based on your logo shape */
+    width: auto;
+    filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.3));
+}
+
+/* Subsidiaries logos - we can add a class to those in the HTML to target them specifically, or use a common class if they all share the same styling needs.    */
+/* Makes them uniform white/silver */
+/* Smaller size for subsidiaries */
+/* Shows original color on hover */
+
+/* .brand-logo-sm {
+    height: 35px; 
+    width: auto;
+    opacity: 0.8;
+    filter: grayscale(100%) brightness(200%); 
+    transition: var(--transition);
+}
+
+.brand-logo-sm:hover {
+    opacity: 1;
+    filter: none; 
+} */
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .logo-hub {
+        gap: 15px;
+    }
+    .main-logo {
+        height: 45px;
+    }
+    .brand-logo-sm {
+        height: 25px;
+    }
+}
+
+/* Navbar height adjustment to fit logos */
+.blur-nav {
+    padding: 15px 0;
+}

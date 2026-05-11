@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE NEXT GEN | Grand Launching Event</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-white">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top blur-nav">
+        <div class="container d-flex flex-column align-items-center">
+            <!-- Logo Hub Section -->
+            <div class="logo-hub d-flex align-items-center justify-content-center gap-3">
+                <div class="logo-box">
+                    <img src="assets/img/haq-logo.png" alt="Haq" class="main-logo">
+                </div>
+                
+                <div class="logo-box main">
+                    <img src="assets/img/kashf-logo.png" alt="Kashf" class="main-logo">
+                </div>
+
+                <div class="logo-box">
+                    <img src="assets/img/koskam-logo.png" alt="Koskam" class="main-logo">
+                </div>
+                
+                <div class="logo-box">
+                    <img src="assets/img/lunara-logo.png" alt="Lunara" class="main-logo">
+                </div>
+            </div>
+
+            <!-- Navigation Links (Optional: Hidden on mobile or moved to a burger menu) -->
+            <div class="nav-links-wrapper">
+                <ul class="navbar-nav d-flex flex-row gap-3 text-uppercase small fw-bold">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#agenda">Agenda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="d-flex align-items-center">
+        <div class="hero-overlay"></div>
+        <div class="container text-center position-relative" data-aos="fade-up" data-aos-duration="1500">
+            <h5 class="text-gold tracking-widest mb-3 uppercase">Kindness   |   Love   |    Courage</h5>
+            <h1 class="display-1 fw-bold mb-4">THE UNVEILING</h1>
+            <p class="lead mb-5 opacity-75">Connecting People With Values.</p>
+            
+            <!-- Countdown Timer -->
+            <div id="countdown" class="d-flex justify-content-center mb-5">
+                <div class="count-item">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+                <div class="count-item">
+                    <span id="hours">00</span>
+                    <small>Hrs</small>
+                </div>
+                <div class="count-item">
+                    <span id="minutes">00</span>
+                    <small>Min</small>
+                </div>
+                <div class="count-item">
+                    <span id="seconds">00</span>
+                    <small>Sec</small>
+                </div>
+            </div>
+            
+            <div class="hero-info d-flex justify-content-center gap-4 flex-wrap mt-4">
+                <span><i class="fas fa-calendar-alt text-gold me-2"></i> May 14, 2026</span>
+                <span><i class="fas fa-clock text-gold me-2"></i> 10:30 AM</span>
+                <span><i class="fas fa-map-marker-alt text-gold me-2"></i> Kashf Lounge, Kepala Batas, P.Pinang</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section (THE WOW FACTOR) -->
+    <section id="register" class="py-100 bg-black">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 text-center" data-aos="zoom-in">
+                    <div class="registration-card glass-panel p-5">
+                        <h2 class="mb-4">Secure Your VIP Access</h2>
+                        <p class="text-muted mb-5">Please enter your name to confirm your attendance.</p>
+                        
+                        <div id="reg-form-container">
+                            <div class="mb-5">
+                                <input type="text" id="guestName" class="form-control-custom" placeholder="Your Full Name" autocomplete="off">
+                            </div>
+
+                            <!-- Slide to Register Interaction -->
+                            <div class="slider-container" id="sliderContainer">
+                                <div class="slider-text">Slide to Confirm Attendance</div>
+                                <div class="slider-handle" id="sliderHandle">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Success State (Hidden by default) -->
+                        <div id="success-state" class="d-none">
+                            <div class="success-icon mb-4">
+                                <i class="fas fa-check-circle text-gold display-3"></i>
+                            </div>
+                            <h3 class="mb-3">Registration Confirmed!</h3>
+                            <p class="text-muted">Welcome to the inner circle, </p>
+                            <span id="displayName" class="text-white fw-bold"></span>
+                            <p class="text-muted">Your VIP pass is ready. Please present it at the entrance.</p>
+
+                            <!-- Fake VIP Pass -->
+                            <div class="vip-pass mt-4" id="vipPass">
+                                <div class="pass-header">VIP PASS</div>
+                                <div class="pass-body">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=VIP-GUEST" alt="QR Code" class="img-fluid mb-3">
+                                    <p class="mb-0 small tracking-widest">KASHF-2026-V001</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other sections (Agenda, Speakers, etc.) would follow a similar premium style -->
+
+    <!-- Footer -->
+    <footer class="py-5 bg-black border-top border-secondary">
+        <div class="container text-center">
+            <p class="opacity-50 small">© 2026 Kashf Lounge. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & JS Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
